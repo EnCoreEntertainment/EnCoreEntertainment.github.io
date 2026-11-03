@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Политика конфиденциальности — Auto Proxy</title>
+<meta name="description" content="Политика конфиденциальности расширения Auto Proxy и сайта: данные остаются в браузере, аналитики и слежки нет.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://encoreentertainment.github.io/auto-proxy/policy/">
+<meta name="theme-color" content="#04060b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060b'/%3E%3Cpath d='M18 44 32 14l14 30h-9l-5-12-5 12z' fill='%2322d3ee'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%23a3e635'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#04060b; --panel:#070a11; --line:rgba(34,211,238,.16); --line2:rgba(255,255,255,.1);
+  --txt:#d7f5fb; --mut:#6f8ba0; --cy:#22d3ee; --lm:#a3e635; --wn:#fcd34d; --vi:#a78bfa;
+  --font:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --max:980px;
+}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);line-height:1.7;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),
+  radial-gradient(900px 500px at 80% -10%,rgba(34,211,238,.1),transparent 60%),
+  radial-gradient(700px 500px at 5% 105%,rgba(167,139,250,.08),transparent 60%);
+  background-attachment:fixed}
+a{color:var(--cy)}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.wrap{width:min(var(--max),100% - 2rem);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cy);color:#001018;padding:.6rem 1rem}
+.skip:focus{left:0}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(4,6,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:62px}
+.brand{display:flex;align-items:center;gap:.35rem;text-decoration:none;color:var(--txt);font-size:.9rem;white-space:nowrap}
+.brand .p{color:var(--lm)}
+.brand .u{color:var(--cy)}
+.links{display:none;gap:1.2rem;align-items:center}
+.links a{text-decoration:none;color:var(--mut);font-size:.83rem}
+.links a:hover{color:var(--cy)}
+@media(min-width:720px){.links{display:flex}}
+.lang{display:inline-flex;align-items:center;gap:.1rem;flex:none;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{border:0;background:transparent;cursor:pointer;font-family:var(--font);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:.5rem .72rem;min-height:34px;border-radius:999px;transition:color .2s,background .2s}
+.lang button:hover{color:var(--cy)}
+.lang button[aria-pressed="true"]{color:#04060b;background:var(--cy);font-weight:700}
+.lang .sep{width:1px;height:13px;background:var(--line);flex:none}
+
+/* hero */
+.hero{padding:clamp(2.6rem,6vw,4.2rem) 0 1.4rem;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lm);border:1px solid rgba(163,230,53,.35);padding:.32rem .7rem;margin-bottom:1.1rem}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.12;margin:0 0 .9rem;letter-spacing:-.01em}
+.lead{color:var(--mut);font-size:.98rem;max-width:46rem;margin:.5rem 0}
+.meta{color:#4d6577;font-size:.8rem;margin:.9rem 0 0}
+.meta a{color:var(--mut)}
+.summary{display:grid;gap:.7rem;margin-top:1.6rem}
+@media(min-width:640px){.summary{grid-template-columns:repeat(2,1fr)}}
+.summary div{border:1px solid var(--line);background:rgba(7,10,17,.72);padding:.9rem 1rem;border-radius:6px}
+.summary b{display:block;color:var(--lm);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
+.summary span{color:var(--mut);font-size:.84rem}
+
+/* toc */
+.toc{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:1.1rem 1.2rem;margin:1.6rem 0 0}
+.toc b{display:block;color:var(--cy);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.65rem}
+.toc ol{margin:0;padding-left:0;list-style:none}
+.toc li{margin:.22rem 0;font-size:.85rem}
+.toc a{color:var(--mut);text-decoration:none}
+.toc a:hover{color:var(--cy)}
+@media(min-width:720px){.toc ol{columns:2;column-gap:2rem}}
+
+/* policy */
+.policy{padding:1.2rem 0 3rem}
+.policy section{padding:1.55rem 0;border-bottom:1px solid rgba(255,255,255,.06);scroll-margin-top:80px}
+.policy section:last-child{border-bottom:0}
+h2{font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.25;color:var(--cy);margin:0 0 .8rem}
+h2::before{content:"$ ";color:var(--lm)}
+h3{font-size:1rem;color:var(--txt);margin:1.2rem 0 .35rem}
+p{margin:.6rem 0;color:#c3dde6}
+.mut{color:var(--mut)}
+.small{font-size:.85rem}
+ul,ol{padding-left:1.3rem;margin:.55rem 0}
+li{margin:.35rem 0;color:#c3dde6}
+li::marker{color:var(--cy)}
+strong,b{color:var(--txt)}
+code{font-family:var(--font);font-size:.88em;color:var(--lm);background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.22);border-radius:3px;padding:.08em .35em;word-break:break-word}
+.note{border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.06);padding:1rem 1.1rem;border-radius:6px;margin:1rem 0;color:var(--txt);font-size:.9rem}
+.note b{color:var(--lm)}
+.grid{display:grid;gap:.8rem;margin:1rem 0}
+@media(min-width:760px){.grid.c2{grid-template-columns:repeat(2,1fr)}}
+.card{border:1px solid var(--line);background:rgba(7,10,17,.72);padding:.9rem 1rem;border-radius:6px}
+.card h3{margin:0 0 .3rem;font-size:.92rem}
+.card p{margin:0;font-size:.84rem;color:var(--mut)}
+.tblwrap{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th,td{border:1px solid var(--line2);padding:.65rem .75rem;text-align:left;vertical-align:top}
+th{background:rgba(34,211,238,.08);color:var(--cy);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+td{color:var(--mut)}
+td b{color:var(--txt)}
+.contact-card{border:1px solid var(--line);background:rgba(7,10,17,.72);border-radius:6px;padding:1rem 1.1rem;margin-top:1rem}
+.contact-card p{margin:.35rem 0}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:#4d6577;font-size:.8rem}
+.f-row{display:flex;flex-direction:column;gap:.7rem}
+@media(min-width:760px){.f-row{flex-direction:row;justify-content:space-between;align-items:center}}
+.f-row a{color:var(--mut);text-decoration:none}
+.f-row a:hover{color:var(--cy)}
+
+@media print{
+  body{background:#fff;color:#000;background-image:none}
+  header,footer,.toc,.lang,.skip,.summary{display:none!important}
+  .hero,.policy{padding:0}
+  .policy section{border-color:#ccc;break-inside:avoid}
+  .note,.card,.contact-card{border-color:#ccc;background:#fff}
+  h1,h2,h3,p,li,td,th,strong,b,code{color:#000}
+  a{color:#000;text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">К содержанию</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/auto-proxy/"><span class="p">encore</span>@<span class="u">proxy</span>:~$&nbsp;policy</a>
+    <div class="links">
+      <a href="/auto-proxy/">Auto Proxy</a>
+      <a href="#ru-summary" data-policy-link="summary" data-i18n="summary">Кратко</a>
+      <a href="#ru-contact" data-policy-link="contact" data-i18n="contact">Контакты</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language switcher">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================== RU ============================== -->
+<section class="lang-block" data-lang="ru" lang="ru">
+  <div class="wrap hero">
+    <span class="tag">● legal · privacy</span>
+    <h1>Политика конфиденциальности</h1>
+    <p class="lead">Расширение Auto Proxy и эта страница. Студия не собирает ваши данные на своих серверах: настройки, метрики и правила работают локально в браузере.</p>
+    <p class="meta">Действует с 3 ноября 2026 г. · Версия 1.0 · <a href="#ru-contact">Связаться с нами</a></p>
+    <div class="summary">
+      <div><b>На наших серверах</b><span>0 данных о пользователях</span></div>
+      <div><b>Аналитика и реклама</b><span>не используются</span></div>
+      <div><b>Настройки и история</b><span>в вашем браузере</span></div>
+      <div><b>Удаление</b><span>очистка данных или удаление расширения</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="Содержание">
+      <b>Содержание</b>
+      <ol>
+        <li><a href="#ru-summary">Кратко</a></li>
+        <li><a href="#ru-scope">1. Общие положения</a></li>
+        <li><a href="#ru-who">2. Кто мы</a></li>
+        <li><a href="#ru-data">3. Какие данные обрабатываются</a></li>
+        <li><a href="#ru-not">4. Что мы не делаем</a></li>
+        <li><a href="#ru-purpose">5. Цели и правовые основания</a></li>
+        <li><a href="#ru-retention">6. Хранение и сроки</a></li>
+        <li><a href="#ru-sharing">7. Передача третьим лицам</a></li>
+        <li><a href="#ru-security">8. Безопасность</a></li>
+        <li><a href="#ru-rights">9. Ваши права</a></li>
+        <li><a href="#ru-children">10. Дети</a></li>
+        <li><a href="#ru-intl">11. Международная передача</a></li>
+        <li><a href="#ru-changes">12. Изменения Политики</a></li>
+        <li><a href="#ru-contact">13. Контакты</a></li>
+      </ol>
+    </nav>
+
+    <article class="policy">
+      <section id="ru-summary">
+        <h2>Кратко</h2>
+        <div class="note"><b>Студия не собирает и не получает ваши данные.</b> Auto Proxy работает локально в браузере: настройки, пул прокси, история проверок и правила по сайтам хранятся в <code>chrome.storage</code>. У Студии нет серверной части, которая получала бы эту информацию. Аналитики, телеметрии и рекламных трекеров нет. При этом расширение неизбежно обращается к сети — к источникам списков, самим прокси и сайтам, которые вы открываете. Эти стороны могут видеть ваш IP и метаданные соединения; ниже описано, какие именно.</div>
+        <p class="small mut">Эта страница — не маркетинговый текст, а описание того, как устроена обработка данных. Если что-то осталось непонятным, напишите нам.</p>
+      </section>
+
+      <section id="ru-scope">
+        <h2>1. Общие положения</h2>
+        <p>Настоящая Политика конфиденциальности (далее — «Политика») описывает, как EnCore Entertainment (далее — «Студия», «мы») обрабатывает информацию в связи с:</p>
+        <ul>
+          <li>браузерным расширением Auto Proxy для Chrome (Manifest V3), включая его обновления;</li>
+          <li>страницей расширения <a href="https://encoreentertainment.github.io/auto-proxy/">encoreentertainment.github.io/auto-proxy/</a>;</li>
+          <li>этой страницей Политики.</li>
+        </ul>
+        <p>Политика не распространяется на сторонние сайты, операторов прокси, источники списков прокси, Chrome Web Store, платёжные и донатные платформы и другие сервисы, которые мы не контролируем. У них действуют собственные политики.</p>
+        <p>Устанавливая или используя Auto Proxy, вы подтверждаете, что ознакомились с Политикой. Если вы не согласны с ней, пожалуйста, удалите расширение.</p>
+        <p>Мы можем обновлять Политику. Актуальная версия всегда опубликована на этой странице.</p>
+      </section>
+
+      <section id="ru-who">
+        <h2>2. Кто мы</h2>
+        <p>EnCore Entertainment — независимая студия разработки. Мы не являемся брокером данных и не ведём серверную базу пользователей Auto Proxy.</p>
+        <p>Контакт по вопросам приватности: <a href="mailto:encore.entertainment.2020@gmail.com">encore.entertainment.2020@gmail.com</a>.</p>
+        <p>Если к вам применим GDPR, контролёром данных в части информации, которую мы действительно получаем (например, переписки), выступает EnCore Entertainment.</p>
+      </section>
+
+      <section id="ru-data">
+        <h2>3. Какие данные обрабатываются</h2>
+        <p>Архитектура Auto Proxy построена так, чтобы у Студии не было серверной части, собирающей ваши данные. Настройки и метрики остаются в вашем браузере. При этом работа расширения невозможна без сетевых запросов.</p>
+
+        <h3>3.1. Данные в вашем браузере</h3>
+        <p>Расширение может хранить в <code>chrome.storage</code>:</p>
+        <ul>
+          <li>пул прокси, источники списков, настройки выбора и PAC-правила;</li>
+          <li>логин и пароль прокси, если вы добавили их вручную;</li>
+          <li>правила привязки сайтов к прокси и исключения;</li>
+          <li>результаты проверок: пинг, exit-IP, успешность, историю, локальные графики и журналы;</li>
+          <li>язык интерфейса и другие настройки расширения.</li>
+        </ul>
+        <p>Эти данные доступны расширению в вашем браузере. <b>Студия не имеет к ним доступа.</b> Они удаляются, когда вы очищаете данные расширения, сбрасываете профиль браузера или удаляете расширение. Срок хранения зависит от ваших действий и настроек браузера. Если браузер синхронизирует данные расширения между устройствами, копия может храниться в аккаунте браузера по политике его поставщика.</p>
+        <p>Разрешения, которые запрашивает расширение, используются только для его работы: применения прокси, хранения настроек и проверки соединений. Мы не используем их для сбора данных в пользу Студии.</p>
+
+        <h3>3.2. Сетевые запросы</h3>
+        <p>Чтобы проверять и применять прокси, расширение обращается к сети. В этих запросах могут участвовать:</p>
+        <ul>
+          <li><b>Источники списков прокси.</b> Сервер источника видит ваш IP-адрес, время запроса, запрошенный URL и, возможно, User-Agent.</li>
+          <li><b>Проверяемые прокси.</b> Прокси видит ваш IP-адрес и технический запрос проверки. Сервис определения exit-IP, к которому обращается проверка, видит IP-адрес прокси и метаданные запроса, но не ваш реальный IP, если запрос действительно идёт через прокси.</li>
+          <li><b>Сайты, которые вы открываете через прокси.</b> Оператор прокси может видеть домены и метаданные соединений, а для HTTP-сайтов — и содержимое трафика. Сайты видят IP-адрес прокси, а не ваш реальный IP. Для HTTPS содержимое остаётся зашифрованным, но метаданные соединения (например, домен) прокси обычно видит.</li>
+          <li><b>Сайты, которые вы открываете напрямую.</b> Они видят ваш IP-адрес и метаданные запроса, как при обычном посещении без расширения.</li>
+        </ul>
+        <p><b>Мы не получаем копию этих данных.</b> Однако перечисленные третьи стороны могут обрабатывать их по своим политикам. Приватность и безопасность прокси зависят от его оператора: используйте доверенные прокси и не направляйте через неизвестные прокси чувствительный трафик.</p>
+
+        <h3>3.3. Данные на сайте</h3>
+        <p>Сайт размещён на GitHub Pages. GitHub как хостинг-провайдер может журналировать технические данные (IP-адрес, User-Agent, запрошенный URL, время запроса) в соответствии со своей политикой. Мы не получаем эти журналы в виде, позволяющем идентифицировать посетителя; GitHub может предоставлять владельцу репозитория только агрегированную статистику.</p>
+        <p>Студия не устанавливает cookie и не использует аналитические, рекламные или трекинговые скрипты. Для запоминания выбранного языка страница использует <code>localStorage</code> (ключ <code>encore-proxy-lang</code>). Это значение хранится в вашем браузере, не является cookie и не отправляется на сервер.</p>
+        <p>Поскольку мы не отслеживаем пользователей, сигналы Do Not Track и Global Privacy Control не требуют отдельной обработки.</p>
+        <p>Ссылки на DonationAlerts, Boosty, GitHub и другие внешние ресурсы ведут на сторонние сайты. После перехода действуют их политики конфиденциальности.</p>
+
+        <h3>3.4. Данные, которые вы сообщаете сами</h3>
+        <p>Если вы пишете нам по электронной почте или через форму на сайте студии, мы получаем имя (если вы его указали), адрес электронной почты, содержание сообщения и технические метаданные письма. Мы используем их только чтобы ответить и вести переписку по вашему запросу.</p>
+        <p>Если вы поддерживаете проект через DonationAlerts или Boosty, платёжные данные обрабатываются этими платформами. Мы не получаем данные банковских карт. Нам может быть доступна сумма, имя плательщика и сообщение, если вы их указали. Криптовалютные переводы публичны по своей природе и видны в блокчейне.</p>
+      </section>
+
+      <section id="ru-not">
+        <h2>4. Что мы не делаем</h2>
+        <ul>
+          <li>Не собираем имя, email, телефон, адрес и другие контактные данные без вашего действия — например, без письма нам.</li>
+          <li>Не загружаем на серверы Студии историю браузера, посещённые URL, настройки, пул прокси, логины и пароли прокси или метрики проверок.</li>
+          <li>Не используем аналитику, телеметрию, рекламные SDK, профилирование и межсайтовый трекинг.</li>
+          <li>Не продаём, не сдаём в аренду и не передаём данные рекламным сетям или брокерам данных. В терминах CCPA/CPRA мы не продаём персональную информацию и не передаём её для межконтекстной поведенческой рекламы.</li>
+          <li>Не используем ваши данные для обучения моделей искусственного интеллекта.</li>
+          <li>Не имеем доступа к содержимому <code>chrome.storage</code> вашего браузера.</li>
+        </ul>
+      </section>
+
+      <section id="ru-purpose">
+        <h2>5. Цели и правовые основания</h2>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Цель</th><th>Что обрабатывается</th><th>Основание</th></tr></thead>
+            <tbody>
+              <tr><td><b>Работа расширения</b><br>подбор, проверка и применение прокси</td><td>Настройки, пул, метрики и правила — локально</td><td>Ваш запрос на использование функции; обработка происходит под вашим контролем</td></tr>
+              <tr><td><b>Ответ на обращение</b></td><td>Имя, email, текст сообщения</td><td>Ваше согласие или законный интерес ответить на запрос</td></tr>
+              <tr><td><b>Безопасность</b><br>предотвращение злоупотреблений</td><td>Технические данные, переписка</td><td>Законный интерес</td></tr>
+              <tr><td><b>Требования закона</b></td><td>Данные, если они у нас есть</td><td>Юридическая обязанность</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Если к вам применим GDPR, правовые основания включают: согласие (ст. 6(1)(a)), исполнение договора или шагов по вашему запросу (ст. 6(1)(b)), законный интерес (ст. 6(1)(f)) и юридическую обязанность (ст. 6(1)(c)). Обработка данных внутри расширения происходит на вашем устройстве и не означает их передачу Студии.</p>
+      </section>
+
+      <section id="ru-retention">
+        <h2>6. Хранение и сроки</h2>
+        <ul>
+          <li><b>Данные расширения</b> — в вашем браузере, пока вы их не удалите, не очистите хранилище или не удалите расширение. У Студии нет их серверной копии.</li>
+          <li><b>Переписка</b> — до 3 лет после последнего контакта, если более длительный срок не требуется законом или не нужен для защиты прав.</li>
+          <li><b>Журналы хостинга</b> — по политике GitHub.</li>
+          <li><b>Платежи и донаты</b> — по политике DonationAlerts, Boosty и соответствующих платёжных систем.</li>
+        </ul>
+      </section>
+
+      <section id="ru-sharing">
+        <h2>7. Передача третьим лицам</h2>
+        <p>Мы не продаём и не сдаём ваши данные в аренду. Передача возможна только в следующих случаях:</p>
+        <ul>
+          <li><b>Поставщики инфраструктуры.</b> GitHub Pages — хостинг сайта; Google — распространение расширения через Chrome Web Store; DonationAlerts и Boosty — приём донатов; провайдер электронной почты — переписка. Они обрабатывают данные по своим политикам.</li>
+          <li><b>Сетевые контрагенты.</b> Источники списков прокси, операторы прокси, сервисы проверки и сайты, которые вы посещаете, получают технические данные, необходимые для соединения. Мы не контролируем их обработку.</li>
+          <li><b>Требования закона.</b> Мы можем раскрыть информацию, если это требуется законом, судебным актом или необходимо для защиты прав, безопасности и предотвращения мошенничества.</li>
+          <li><b>Реорганизация проекта.</b> Если проект переходит к другому владельцу, данные переписки могут быть переданы правопреемнику при сохранении целей обработки; мы сообщим об этом на этой странице.</li>
+        </ul>
+        <p>Мы не передаём данные рекламным сетям и брокерам данных.</p>
+      </section>
+
+      <section id="ru-security">
+        <h2>8. Безопасность</h2>
+        <p>Мы принимаем разумные меры для защиты информации, которая у нас есть: ограничиваем доступ к почте и репозиторию, используем защищённые каналы связи. Но ни один способ передачи и хранения не даёт абсолютной гарантии.</p>
+        <ul>
+          <li>Данные расширения защищены вашим браузером и операционной системой. Используйте блокировку устройства и отдельный профиль браузера, если компьютером пользуются другие.</li>
+          <li>Прокси-соединение скрывает ваш IP от сайта, но оператор прокси видит метаданные, а для HTTP — и содержимое. HTTPS шифрует содержимое, но не скрывает факт соединения и домен.</li>
+          <li>Не направляйте через неизвестные прокси банковские, медицинские и другие чувствительные данные.</li>
+          <li>Если вы обнаружили уязвимость, напишите на <a href="mailto:encore.entertainment.2020@gmail.com">encore.entertainment.2020@gmail.com</a>. Мы постараемся ответить и исправить проблему.</li>
+        </ul>
+      </section>
+
+      <section id="ru-rights">
+        <h2>9. Ваши права</h2>
+        <p>В зависимости от применимого законодательства вы можете:</p>
+        <ul>
+          <li>получить информацию о том, обрабатываем ли мы ваши данные, и запросить копию;</li>
+          <li>исправить неточные данные;</li>
+          <li>удалить данные;</li>
+          <li>ограничить обработку или возразить против неё;</li>
+          <li>отозвать согласие;</li>
+          <li>запросить перенос данных;</li>
+          <li>подать жалобу в надзорный орган.</li>
+        </ul>
+        <p>Данные расширения вы можете удалить самостоятельно: очистите данные расширения в настройках Chrome или удалите расширение. Для данных переписки напишите на <a href="mailto:encore.entertainment.2020@gmail.com">encore.entertainment.2020@gmail.com</a>; мы можем попросить подтвердить личность, чтобы не удалить данные другого человека. Ответим в течение 30 дней или в срок, установленный законом.</p>
+        <p>Вы также вправе обратиться в компетентный надзорный орган по месту жительства, например в Роскомнадзор в России или в местный орган по защите данных в ЕС.</p>
+        <p>Мы не дискриминируем пользователей за реализацию их прав.</p>
+      </section>
+
+      <section id="ru-children">
+        <h2>10. Дети</h2>
+        <p>Auto Proxy не предназначен для детей младше 13 лет, и мы сознательно не собираем их данные. Если вам меньше 13 лет, пожалуйста, не используйте расширение и не отправляйте нам информацию. Если нам станет известно, что ребёнок предоставил персональные данные, мы удалим их. Если вы родитель или опекун и считаете, что это произошло, напишите нам.</p>
+      </section>
+
+      <section id="ru-intl">
+        <h2>11. Международная передача</h2>
+        <p>GitHub, Google, DonationAlerts, Boosty и провайдеры электронной почты могут обрабатывать данные за пределами страны вашего проживания. Они делают это по своим правилам и с применением предусмотренных законом механизмов защиты. Мы не контролируем их инфраструктуру и не можем гарантировать конкретный уровень защиты за пределами нашей ответственности.</p>
+      </section>
+
+      <section id="ru-changes">
+        <h2>12. Изменения Политики</h2>
+        <p>Мы можем обновлять Политику, например при изменении функций расширения или требований закона. Новая версия публикуется на этой странице с новой датой и номером версии. О существенных изменениях мы постараемся сообщить заметно на странице. Пожалуйста, периодически проверяйте эту страницу.</p>
+      </section>
+
+      <section id="ru-contact">
+        <h2>13. Контакты</h2>
+        <div class="contact-card">
+          <p><b>EnCore Entertainment</b><br>
+          Email: <a href="mailto:encore.entertainment.2020@gmail.com">encore.entertainment.2020@gmail.com</a><br>
+          GitHub: <a href="https://github.com/EnCoreEntertainment">github.com/EnCoreEntertainment</a><br>
+          Страница продукта: <a href="/auto-proxy/">Auto Proxy</a></p>
+          <p class="small mut">Пишите на русском или английском. Мы отвечаем на вопросы о данных, удалении и безопасности.</p>
+        </div>
+      </section>
+    </article>
+  </div>
+</section>
+
+<!-- ============================== EN ============================== -->
+<section class="lang-block" data-lang="en" lang="en" hidden>
+  <div class="wrap hero">
+    <span class="tag">● legal · privacy</span>
+    <h1>Privacy Policy</h1>
+    <p class="lead">For the Auto Proxy extension and this page. The Studio does not collect your data on its servers: settings, metrics and rules work locally in your browser.</p>
+    <p class="meta">Effective 3 November 2026 · Version 1.0 · <a href="#en-contact">Contact us</a></p>
+    <div class="summary">
+      <div><b>On our servers</b><span>0 user data</span></div>
+      <div><b>Analytics and ads</b><span>not used</span></div>
+      <div><b>Settings and history</b><span>in your browser</span></div>
+      <div><b>Deletion</b><span>clear extension data or uninstall</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="Contents">
+      <b>Contents</b>
+      <ol>
+        <li><a href="#en-summary">Summary</a></li>
+        <li><a href="#en-scope">1. General provisions</a></li>
+        <li><a href="#en-who">2. Who we are</a></li>
+        <li><a href="#en-data">3. What data is processed</a></li>
+        <li><a href="#en-not">4. What we do not do</a></li>
+        <li><a href="#en-purpose">5. Purposes and legal bases</a></li>
+        <li><a href="#en-retention">6. Retention</a></li>
+        <li><a href="#en-sharing">7. Sharing with third parties</a></li>
+        <li><a href="#en-security">8. Security</a></li>
+        <li><a href="#en-rights">9. Your rights</a></li>
+        <li><a href="#en-children">10. Children</a></li>
+        <li><a href="#en-intl">11. International transfers</a></li>
+        <li><a href="#en-changes">12. Changes to this Policy</a></li>
+        <li><a href="#en-contact">13. Contact</a></li>
+      </ol>
+    </nav>
+
+    <article class="policy">
+      <section id="en-summary">
+        <h2>Summary</h2>
+        <div class="note"><b>The Studio does not collect or receive your data.</b> Auto Proxy runs locally in your browser: settings, the proxy pool, test history and per-site rules are stored in <code>chrome.storage</code>. The Studio has no server-side component that receives this information. There are no analytics, telemetry or advertising trackers. The extension does make network requests — to proxy list sources, the proxies themselves and the sites you visit. Those parties may see your IP address and connection metadata; the details are below.</div>
+        <p class="small mut">This page is not marketing copy: it describes how data processing actually works. If anything is unclear, please write to us.</p>
+      </section>
+
+      <section id="en-scope">
+        <h2>1. General provisions</h2>
+        <p>This Privacy Policy (the “Policy”) explains how EnCore Entertainment (“the Studio”, “we”, “us”) handles information in connection with:</p>
+        <ul>
+          <li>the Auto Proxy browser extension for Chrome (Manifest V3), including its updates;</li>
+          <li>the extension page <a href="https://encoreentertainment.github.io/auto-proxy/">encoreentertainment.github.io/auto-proxy/</a>;</li>
+          <li>this Policy page.</li>
+        </ul>
+        <p>The Policy does not apply to third-party websites, proxy operators, proxy list sources, the Chrome Web Store, payment or donation platforms, or other services we do not control. Those services have their own policies.</p>
+        <p>By installing or using Auto Proxy, you confirm that you have read this Policy. If you do not agree with it, please uninstall the extension.</p>
+        <p>We may update this Policy. The current version is always published on this page.</p>
+      </section>
+
+      <section id="en-who">
+        <h2>2. Who we are</h2>
+        <p>EnCore Entertainment is an independent development studio. We are not a data broker and do not maintain a server-side user database for Auto Proxy.</p>
+        <p>Privacy contact: <a href="mailto:encore.entertainment.2020@gmail.com">encore.entertainment.2020@gmail.com</a>.</p>
+        <p>If the GDPR applies to you, the controller for the information we actually receive (for example, correspondence) is EnCore Entertainment.</p>
+      </section>
+
+      <section id="en-data">
+        <h2>3. What data is processed</h2>
+        <p>Auto Proxy is designed so that the Studio has no server-side component that collects your data. Settings and metrics stay in your browser. However, the extension cannot work without network requests.</p>
+
+        <h3>3.1. Data in your browser</h3>
+        <p>The extension may store the following in <code>chrome.storage</code>:</p>
+        <ul>
+          <li>the proxy pool, list sources, selection settings and PAC rules;</li>
+          <li>proxy username and password, if you add them manually;</li>
+          <li>per-site proxy rules and exceptions;</li>
+          <li>test results: ping, exit IP, success/failure, history, local charts and logs;</li>
+          <li>interface language and other extension settings.</li>
+        </ul>
+        <p>This data is available to the extension in your browser. <b>The Studio has no access to it.</b> It is deleted when you clear the extension's data, reset your browser profile or uninstall the extension. Retention depends on your actions and browser settings. If your browser syncs extension data across devices, a copy may be stored in your browser account under the provider's policy.</p>
+        <p>The permissions requested by the extension are used only for its operation: applying proxies, storing settings and testing connections. We do not use them to collect data for the Studio.</p>
+
+        <h3>3.2. Network requests</h3>
+        <p>To test and apply proxies, the extension makes network requests. The following parties may be involved:</p>
+        <ul>
+          <li><b>Proxy list sources.</b> The source server sees your IP address, request time, requested URL and possibly User-Agent.</li>
+          <li><b>Proxies being tested.</b> The proxy sees your IP address and the technical test request. The exit-IP service contacted by the test sees the proxy's IP address and request metadata, but not your real IP if the request actually goes through the proxy.</li>
+          <li><b>Sites you open through a proxy.</b> The proxy operator may see domains and connection metadata, and for HTTP sites, the traffic content. Sites see the proxy's IP, not your real IP. For HTTPS, content remains encrypted, but the proxy usually sees connection metadata such as the domain.</li>
+          <li><b>Sites you open directly.</b> They see your IP address and request metadata, as with normal browsing without the extension.</li>
+        </ul>
+        <p><b>We do not receive a copy of this data.</b> However, these third parties may process it under their own policies. The privacy and security of a proxy depend on its operator: use trusted proxies and do not route sensitive traffic through unknown proxies.</p>
+
+        <h3>3.3. Data on the website</h3>
+        <p>The site is hosted on GitHub Pages. As a hosting provider, GitHub may log technical data (IP address, User-Agent, requested URL, request time) under its own policy. We do not receive these logs in a form that identifies visitors; GitHub may provide the repository owner with aggregate statistics only.</p>
+        <p>The Studio does not set cookies and does not use analytics, advertising or tracking scripts. To remember the selected language, the page uses <code>localStorage</code> (key <code>encore-proxy-lang</code>). This value is stored in your browser, is not a cookie, and is not sent to a server.</p>
+        <p>Because we do not track users, Do Not Track and Global Privacy Control signals do not require separate handling.</p>
+        <p>Links to DonationAlerts, Boosty, GitHub and other external resources lead to third-party sites. Their privacy policies apply after you follow them.</p>
+
+        <h3>3.4. Data you provide yourself</h3>
+        <p>If you email us or use the contact form on the Studio's website, we receive your name (if provided), email address, message content and technical email metadata. We use this only to reply and to maintain correspondence about your request.</p>
+        <p>If you support the project through DonationAlerts or Boosty, payment data is processed by those platforms. We do not receive bank card details. We may see the amount, payer name and message if you provide them. Cryptocurrency transactions are public by nature and visible on the blockchain.</p>
+      </section>
+
+      <section id="en-not">
+        <h2>4. What we do not do</h2>
+        <ul>
+          <li>We do not collect your name, email, phone number, address or other contact data without an action from you, such as sending us an email.</li>
+          <li>We do not upload your browsing history, visited URLs, settings, proxy pool, proxy usernames or passwords, or test metrics to the Studio's servers.</li>
+          <li>We do not use analytics, telemetry, advertising SDKs, profiling or cross-site tracking.</li>
+          <li>We do not sell, rent or share data with advertising networks or data brokers. In CCPA/CPRA terms, we do not sell personal information or share it for cross-context behavioral advertising.</li>
+          <li>We do not use your data to train artificial intelligence models.</li>
+          <li>We do not have access to the contents of <code>chrome.storage</code> in your browser.</li>
+        </ul>
+      </section>
+
+      <section id="en-purpose">
+        <h2>5. Purposes and legal bases</h2>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Purpose</th><th>What is processed</th><th>Basis</th></tr></thead>
+            <tbody>
+              <tr><td><b>Providing the extension</b><br>selecting, testing and applying proxies</td><td>Settings, pool, metrics and rules — locally</td><td>Your request to use the feature; processing takes place under your control</td></tr>
+              <tr><td><b>Responding to inquiries</b></td><td>Name, email, message</td><td>Your consent or our legitimate interest in responding</td></tr>
+              <tr><td><b>Security</b><br>abuse prevention</td><td>Technical data, correspondence</td><td>Legitimate interest</td></tr>
+              <tr><td><b>Legal requirements</b></td><td>Data we hold, if any</td><td>Legal obligation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If the GDPR applies to you, our legal bases include consent (Art. 6(1)(a)), performance of a contract or steps at your request (Art. 6(1)(b)), legitimate interests (Art. 6(1)(f)) and legal obligation (Art. 6(1)(c)). Processing inside the extension takes place on your device and does not mean that data is transferred to the Studio.</p>
+      </section>
+
+      <section id="en-retention">
+        <h2>6. Retention</h2>
+        <ul>
+          <li><b>Extension data</b> — in your browser until you delete it, clear storage or uninstall the extension. The Studio has no server-side copy.</li>
+          <li><b>Correspondence</b> — up to 3 years after the last contact, unless a longer period is required by law or necessary to protect rights.</li>
+          <li><b>Hosting logs</b> — under GitHub's policy.</li>
+          <li><b>Payments and donations</b> — under the policies of DonationAlerts, Boosty and the relevant payment systems.</li>
+        </ul>
+      </section>
+
+      <section id="en-sharing">
+        <h2>7. Sharing with third parties</h2>
+        <p>We do not sell or rent your data. Sharing is possible only in the following cases:</p>
+        <ul>
+          <li><b>Infrastructure providers.</b> GitHub Pages — site hosting; Google — extension distribution via the Chrome Web Store; DonationAlerts and Boosty — donations; our email provider — correspondence. They process data under their own policies.</li>
+          <li><b>Network counterparties.</b> Proxy list sources, proxy operators, verification services and the sites you visit receive the technical data needed for the connection. We do not control their processing.</li>
+          <li><b>Legal requirements.</b> We may disclose information if required by law, a court order, or necessary to protect rights, safety and prevent fraud.</li>
+          <li><b>Project reorganization.</b> If the project is transferred to another owner, correspondence data may be transferred to the successor for the same purposes; we will announce this on this page.</li>
+        </ul>
+        <p>We do not share data with advertising networks or data brokers.</p>
+      </section>
+
+      <section id="en-security">
+        <h2>8. Security</h2>
+        <p>We take reasonable measures to protect the information we hold: we restrict access to email and the repository and use secure communication channels. However, no method of transmission or storage provides an absolute guarantee.</p>
+        <ul>
+          <li>Extension data is protected by your browser and operating system. Use device lock and a separate browser profile if others use the computer.</li>
+          <li>A proxy connection hides your IP from the site, but the proxy operator sees metadata and, for HTTP, content. HTTPS encrypts content but does not hide the fact of connection or the domain.</li>
+          <li>Do not route banking, medical or other sensitive data through unknown proxies.</li>
+          <li>If you discover a vulnerability, email <a href="mailto:encore.entertainment.2020@gmail.com">encore.entertainment.2020@gmail.com</a>. We will try to respond and fix it.</li>
+        </ul>
+      </section>
+
+      <section id="en-rights">
+        <h2>9. Your rights</h2>
+        <p>Depending on applicable law, you may:</p>
+        <ul>
+          <li>request information about whether we process your data and a copy;</li>
+          <li>correct inaccurate data;</li>
+          <li>delete data;</li>
+          <li>restrict or object to processing;</li>
+          <li>withdraw consent;</li>
+          <li>request data portability;</li>
+          <li>lodge a complaint with a supervisory authority.</li>
+        </ul>
+        <p>You can delete extension data yourself: clear the extension's data in Chrome settings or uninstall the extension. For correspondence data, email <a href="mailto:encore.entertainment.2020@gmail.com">encore.entertainment.2020@gmail.com</a>; we may ask you to verify your identity so that we do not delete another person's data. We will respond within 30 days or the period required by law.</p>
+        <p>You may also contact the competent supervisory authority where you live, such as Roskomnadzor in Russia or your local data protection authority in the EU.</p>
+        <p>We do not discriminate against users for exercising their rights.</p>
+      </section>
+
+      <section id="en-children">
+        <h2>10. Children</h2>
+        <p>Auto Proxy is not intended for children under 13, and we do not knowingly collect their data. If you are under 13, please do not use the extension or send us information. If we learn that a child has provided personal data, we will delete it. If you are a parent or guardian and believe this has happened, please contact us.</p>
+      </section>
+
+      <section id="en-intl">
+        <h2>11. International transfers</h2>
+        <p>GitHub, Google, DonationAlerts, Boosty and email providers may process data outside your country of residence. They do so under their own rules and applicable legal safeguards. We do not control their infrastructure and cannot guarantee a specific level of protection beyond our responsibility.</p>
+      </section>
+
+      <section id="en-changes">
+        <h2>12. Changes to this Policy</h2>
+        <p>We may update this Policy, for example when the extension's features or legal requirements change. A new version is published on this page with a new date and version number. We will try to give prominent notice of material changes on the page. Please review this page periodically.</p>
+      </section>
+
+      <section id="en-contact">
+        <h2>13. Contact</h2>
+        <div class="contact-card">
+          <p><b>EnCore Entertainment</b><br>
+          Email: <a href="mailto:encore.entertainment.2020@gmail.com">encore.entertainment.2020@gmail.com</a><br>
+          GitHub: <a href="https://github.com/EnCoreEntertainment">github.com/EnCoreEntertainment</a><br>
+          Product page: <a href="/auto-proxy/">Auto Proxy</a></p>
+          <p class="small mut">Write in Russian or English. We answer questions about data, deletion and security.</p>
+        </div>
+      </section>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap f-row">
+    <span>© <span id="year">2026</span> EnCore · Auto Proxy</span>
+    <span><a href="/auto-proxy/">Auto Proxy</a> · <a href="https://github.com/EnCoreEntertainment">GitHub</a> · <a href="mailto:encore.entertainment.2020@gmail.com">Email</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'encore-proxy-lang';
+  var root = document.documentElement;
+  var TITLES = {
+    ru: 'Политика конфиденциальности — Auto Proxy',
+    en: 'Privacy Policy — Auto Proxy'
+  };
+  var DESC = {
+    ru: 'Политика конфиденциальности расширения Auto Proxy и сайта: данные остаются в браузере, аналитики и слежки нет.',
+    en: 'Privacy Policy for the Auto Proxy extension and website: data stays in your browser, with no analytics or tracking.'
+  };
+  var UI = {
+    ru: { skip: 'К содержанию', summary: 'Кратко', contact: 'Контакты' },
+    en: { skip: 'Skip to content', summary: 'Summary', contact: 'Contact' }
+  };
+
+  function detect() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'ru' || saved === 'en') return saved;
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i] || '').toLowerCase();
+      if (!code) continue;
+      if (code.indexOf('ru') === 0) return 'ru';
+      return 'en';
+    }
+    return 'en';
+  }
+
+  function apply(lang) {
+    var blocks = document.querySelectorAll('.lang-block');
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].hidden = blocks[i].getAttribute('data-lang') !== lang;
+    }
+
+    root.setAttribute('lang', lang);
+    document.title = TITLES[lang];
+
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', DESC[lang]);
+
+    var ui = UI[lang];
+    var i18n = document.querySelectorAll('[data-i18n]');
+    for (var j = 0; j < i18n.length; j++) {
+      var key = i18n[j].getAttribute('data-i18n');
+      if (ui[key]) i18n[j].textContent = ui[key];
+    }
+
+    var summaryLink = document.querySelector('[data-policy-link="summary"]');
+    var contactLink = document.querySelector('[data-policy-link="contact"]');
+    if (summaryLink) summaryLink.setAttribute('href', '#' + lang + '-summary');
+    if (contactLink) contactLink.setAttribute('href', '#' + lang + '-contact');
+
+    var btns = document.querySelectorAll('.lang button');
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].setAttribute('aria-pressed', String(btns[k].getAttribute('data-lang') === lang));
+    }
+
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  apply(detect());
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.lang button') : null;
+    if (!btn) return;
+    apply(btn.getAttribute('data-lang') === 'en' ? 'en' : 'ru');
+  });
+
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
